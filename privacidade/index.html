@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de Privacidade — TrophyPulse</title>
+  <meta name="description" content="Política de Privacidade do TrophyPulse: o aplicativo funciona 100% local, sem conta e sem enviar seus dados ao desenvolvedor. Entenda o que acontece com webhook, bot do Discord e site.">
+  <meta name="theme-color" content="#101114">
+  <link rel="canonical" href="https://trophypulseapp.github.io/privacidade/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+  <style>
+    :root{--bg:#101114;--bg-alt:#141519;--panel:#17181d;--border:#26282f;--border-strong:#34363f;--text:#f2f3f5;--muted:#a6a9b3;--muted-2:#7d8089;--blue:#2f7bff;--cyan:#35c4e8}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16.5px;-webkit-font-smoothing:antialiased}
+    a{color:#6ea8ff;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{width:min(820px,100% - 40px);margin-inline:auto}
+    header{border-bottom:1px solid var(--border);background:var(--bg-alt)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+    .brand img{height:36px;width:auto;display:block}
+    .nav a.back{color:var(--muted);font-weight:550;font-size:.96rem}
+    .nav a.back:hover{color:var(--text);text-decoration:none}
+    main{padding:52px 0 64px}
+    h1{font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.18;letter-spacing:-.015em;margin:0 0 10px}
+    .updated{color:var(--muted-2);font-size:.95rem;margin:0 0 36px}
+    h2{font-size:1.18rem;line-height:1.3;margin:36px 0 10px;padding-top:26px;border-top:1px solid var(--border)}
+    h2 .num{color:var(--cyan);margin-right:8px}
+    p{margin:0 0 14px;color:var(--muted)}
+    p strong,li strong{color:var(--text)}
+    ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+    li{margin-bottom:7px}
+    .summary{border:1px solid var(--border-strong);border-left:3px solid var(--cyan);background:var(--panel);border-radius:10px;padding:18px 22px;margin-bottom:8px}
+    .summary p{margin:0}
+    footer{border-top:1px solid var(--border);background:var(--bg-alt);padding:30px 0}
+    .footer-links{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:16px}
+    .footer-links a{color:var(--muted);font-size:.96rem}
+    .footer-links a:hover{color:var(--text)}
+    .disclaimer{color:var(--muted-2);font-size:.87rem;margin:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../" aria-label="TrophyPulse — página inicial"><img src="../assets/img/logo.svg" alt="TrophyPulse" width="150" height="43"></a>
+      <a class="back" href="../">Voltar ao site</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Política de Privacidade</h1>
+    <p class="updated">Última atualização: 25 de dezembro de 2026</p>
+
+    <div class="summary">
+      <p><strong>Resumo direto:</strong> o aplicativo TrophyPulse funciona 100% no seu computador. Ele não tem conta, não pede sua senha da Steam, não usa Steam Web API Key e não envia seu histórico nem suas configurações para o desenvolvedor. Só sai da sua máquina aquilo que você escolher enviar, como as conquistas postadas no seu canal do Discord pelo webhook que você mesmo configurou.</p>
+    </div>
+
+    <h2><span class="num">1.</span>Dados no aplicativo (ficam no seu computador)</h2>
+    <p>Para detectar conquistas, o TrophyPulse <strong>lê os arquivos que a Steam já salva localmente</strong> no seu PC. O histórico de conquistas, as configurações do aplicativo e a URL do webhook do Discord, quando você a informa, ficam guardados em um <strong>banco de dados SQLite na sua própria máquina</strong>.</p>
+    <p>Esses dados <strong>não são enviados ao desenvolvedor</strong> e não são acessíveis por ele. Como o código é aberto (licença MIT), você pode conferir esse comportamento no repositório do projeto.</p>
+
+    <h2><span class="num">2.</span>O que sai da sua máquina — só por escolha sua</h2>
+    <p>Se você ativar a integração com o Discord Webhook, ao desbloquear uma conquista o aplicativo envia para o <strong>canal que você configurou</strong> uma mensagem com as informações da conquista e do jogo (como nome da conquista, jogo e raridade), acompanhada da imagem do card de notificação. Você controla essa integração: pode definir a raridade mínima para envio, ligar ou desligar o aviso especial de Platina (100%) e desativar o webhook a qualquer momento.</p>
+    <p>Fora isso, o aplicativo não transmite seus dados pessoais. Eventuais consultas a serviços públicos para exibir informações do jogo ou da conquista, quando aplicável, não incluem seu histórico nem suas configurações.</p>
+
+    <h2><span class="num">3.</span>Bot do Discord</h2>
+    <p>O bot do TrophyPulse está em desenvolvimento. Quando você interage com ele, o bot <strong>pode processar apenas os dados necessários para executar o comando ou a integração solicitada</strong> — por exemplo, identificadores do Discord (de usuário, servidor e canal) e o conteúdo que você enviar por meio dos comandos.</p>
+    <p>Esses dados são usados <strong>somente para fornecer a funcionalidade pedida</strong>. Eles <strong>não são vendidos, não são usados para publicidade</strong> e não são compartilhados com terceiros além do próprio Discord, que é a plataforma onde o bot opera. Conforme o bot evoluir, esta política será atualizada para descrever com precisão qualquer dado que passe a ser armazenado.</p>
+
+    <h2><span class="num">4.</span>Site oficial</h2>
+    <p>Este site é uma página estática hospedada no <strong>GitHub Pages</strong>. Ele não tem contas de usuário e o projeto <strong>não adiciona ferramentas de analytics nem cookies próprios</strong> de rastreamento. Como em qualquer hospedagem, o GitHub pode registrar dados padrão de acesso (como endereço IP e navegador) conforme a política de privacidade do próprio GitHub.</p>
+
+    <h2><span class="num">5.</span>Serviços de terceiros</h2>
+    <p>O TrophyPulse se relaciona com plataformas de terceiros — principalmente <strong>Discord, GitHub e Steam</strong> —, cada uma com suas próprias políticas de privacidade e termos. Mensagens postadas em um canal do Discord, por webhook ou pelo bot, ficam sujeitas às regras e à retenção do Discord e às configurações do servidor. Recomendamos ler as políticas dessas plataformas.</p>
+
+    <h2><span class="num">6.</span>Retenção e exclusão</h2>
+    <ul>
+      <li><strong>Dados locais:</strong> ficam no seu computador até você apagá-los. Desinstalar o aplicativo e remover seus arquivos locais elimina histórico, configurações e a URL do webhook armazenada.</li>
+      <li><strong>Webhook:</strong> apagar o webhook nas configurações do canal do Discord interrompe imediatamente qualquer envio futuro e invalida a URL.</li>
+      <li><strong>Bot:</strong> remover o bot do servidor interrompe o processamento de novos dados daquele servidor. Se algum dado tiver sido armazenado pelo bot, você pode solicitar a exclusão pelo contato indicado na seção 9.</li>
+      <li><strong>Mensagens já postadas</strong> em canais do Discord permanecem lá até serem apagadas por quem tem permissão no servidor, conforme as regras do Discord.</li>
+    </ul>
+
+    <h2><span class="num">7.</span>Segurança</h2>
+    <p>A URL do webhook funciona como uma chave de acesso ao seu canal: <strong>qualquer pessoa com essa URL pode postar nele</strong>. Mantenha-a em segredo, não a publique em prints, vídeos ou repositórios, e apague e recrie o webhook se suspeitar de vazamento. O TrophyPulse guarda essa URL apenas localmente, na sua máquina.</p>
+
+    <h2><span class="num">8.</span>Crianças e adolescentes</h2>
+    <p>O TrophyPulse não é direcionado a crianças. O uso do aplicativo, do bot e das integrações deve respeitar as idades mínimas e demais regras da Steam e do Discord.</p>
+
+    <h2><span class="num">9.</span>Seus direitos (LGPD) e contato</h2>
+    <p>Nos termos da Lei Geral de Proteção de Dados (LGPD), você pode solicitar informações sobre dados pessoais tratados pelo projeto, bem como acesso, correção ou exclusão, quando aplicável. Como o aplicativo não coleta seus dados e o site não mantém contas, na prática esses pedidos dizem respeito apenas a eventuais dados processados pelo bot do Discord.</p>
+    <p>Para exercer esses direitos ou tirar dúvidas sobre privacidade, fale com o projeto pela organização no GitHub, em <a href="https://github.com/TrophyPulseApp" target="_blank" rel="noopener">github.com/TrophyPulseApp</a>, abrindo uma issue no repositório do aplicativo. Não envie senhas nem URLs de webhook em issues públicas.</p>
+
+    <h2><span class="num">10.</span>Alterações desta política</h2>
+    <p>Esta política pode ser atualizada conforme o projeto evolui — em especial à medida que o bot do Discord ganha funcionalidades. A versão vigente é sempre a publicada nesta página, com a data de atualização indicada no topo.</p>
+  </main>
+
+  <footer>
+    <div class="container">
+      <nav class="footer-links" aria-label="Links">
+        <a href="../">Página inicial</a>
+        <a href="../termos/">Termos de Serviço</a>
+        <a href="https://github.com/TrophyPulseApp/TrophyPulse" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="disclaimer">© 2026 TrophyPulseApp · Licença MIT. Projeto independente, sem afiliação com a Valve Corporation, a Sony Interactive Entertainment ou o Discord Inc.</p>
+    </div>
+  </footer>
+</body>
+</html>
