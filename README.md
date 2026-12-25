@@ -25,7 +25,6 @@ assets/img/logo.svg         Logo horizontal oficial
 assets/img/icon.svg         Ícone oficial (também é o favicon)
 robots.txt / sitemap.xml    SEO
 .nojekyll                   Impede o Jekyll de processar os arquivos no GitHub Pages
-.github/workflows/pages.yml Deploy automático no GitHub Pages a cada push na main
 ```
 
 ## Publicar no GitHub Pages (configuração única)
@@ -33,10 +32,9 @@ robots.txt / sitemap.xml    SEO
 Este repositório deve se chamar **`TrophyPulseApp.github.io`** dentro da organização `TrophyPulseApp` — é esse nome que gera o endereço `https://trophypulseapp.github.io/`.
 
 1. No repositório, vá em **Settings → Pages**.
-2. Em **Build and deployment → Source**, escolha **GitHub Actions**.
-3. Pronto. O workflow `.github/workflows/pages.yml` publica o site a cada push na branch `main`, e o endereço aparece em Settings → Pages.
-
-> Alternativa sem Actions: em Source, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`. Como o site é estático e sem build, os dois caminhos funcionam.
+2. Em **Build and deployment → Source**, escolha **Deploy from a branch**.
+3. Branch: **`main`**, pasta: **`/ (root)`**. Clique em **Save**.
+4. Pronto. Como o site é estático e sem build, o GitHub Pages publica direto da branch — cada push na `main` atualiza o site automaticamente, sem GitHub Actions.
 
 ### Domínio próprio (opcional, futuro)
 
