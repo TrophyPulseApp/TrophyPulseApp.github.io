@@ -1,6 +1,4 @@
-document.documentElement.classList.add("js");
-
-/* ---------- Mobile menu ---------- */
+/* Menu mobile */
 const toggle = document.querySelector(".nav-toggle");
 const menu = document.querySelector(".main-nav");
 if (toggle && menu) {
@@ -17,50 +15,30 @@ if (toggle && menu) {
   });
 }
 
-/* ---------- Achievement toast demo ---------- */
+/* Teste rápido do overlay (mesmos botões do aplicativo) */
 const RARITIES = {
-  bronze:  { title: "Primeiros Passos" },
-  prata:   { title: "Caçador Experiente" },
-  ouro:    { title: "Lenda do Reino" },
-  rara:    { title: "Um em Mil" },
-  platina: { title: "Lenda do Oeste" },
+  bronze: "Primeiros Passos",
+  prata: "Caçador Experiente",
+  ouro: "Lenda do Reino",
+  rara: "Um em Mil",
+  platina: "Lenda do Oeste",
 };
 const toast = document.getElementById("toast");
 const buttons = document.querySelectorAll("[data-simulate]");
 
 function simulate(rarity) {
-  const data = RARITIES[rarity];
-  if (!toast || !data) return;
+  if (!toast || !RARITIES[rarity]) return;
   toast.dataset.rarity = rarity;
-  document.getElementById("toast-title").textContent = data.title;
-  document.getElementById("toast-subtitle").textContent =
-    "Desbloqueou uma conquista de teste no TrophyPulse";
+  document.getElementById("toast-title").textContent = RARITIES[rarity];
   toast.classList.remove("is-entering");
-  void toast.offsetWidth; /* restart the animation */
+  void toast.offsetWidth; /* reinicia a animação */
   toast.classList.add("is-entering");
   buttons.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.simulate === rarity));
 }
 buttons.forEach((btn) => btn.addEventListener("click", () => simulate(btn.dataset.simulate)));
 simulate("platina");
 
-/* ---------- Reveal on scroll ---------- */
-const revealEls = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) => entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add("is-visible");
-        observer.unobserve(e.target);
-      }
-    }),
-    { threshold: 0.12 }
-  );
-  revealEls.forEach((el) => observer.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add("is-visible"));
-}
-
-/* ---------- Copy install commands ---------- */
+/* Copiar comandos de instalação */
 const copyBtn = document.querySelector("[data-copy]");
 if (copyBtn && navigator.clipboard) {
   copyBtn.addEventListener("click", async () => {
@@ -70,12 +48,16 @@ if (copyBtn && navigator.clipboard) {
       copyBtn.textContent = "Comandos copiados ✓";
       setTimeout(() => { copyBtn.textContent = original; }, 2200);
     } catch {
-      /* clipboard unavailable: leave the button as is */
+      /* clipboard indisponível: mantém o botão como está */
     }
   });
 }
 
-/* ---------- Latest release from GitHub (with static fallback) ---------- */
+/*
+ * Release mais recente direto da API do GitHub.
+ * Atualiza versão, tamanho, data, nome do arquivo e links de download.
+ * Se a API falhar (offline, rate limit), valem os valores estáticos do HTML.
+ */
 async function refreshRelease() {
   try {
     const res = await fetch("https://api.github.com/repos/TrophyPulseApp/TrophyPulse/releases/latest", {
@@ -86,21 +68,22 @@ async function refreshRelease() {
     const asset = (release.assets || []).find((a) => a.name.endsWith(".AppImage"));
     if (!asset) return;
 
-    const version = release.tag_name; /* e.g. v1.0.1 */
-    const sizeMb = (asset.size / (1024 * 1024)).toFixed(0);
+    const version = release.tag_name; /* ex.: v1.2.0 */
+    const sizeMb = (asset.size / (1024 * 1024)).toFixed(1).replace(".", ",");
+    const date = new Date(release.published_at).toLocaleDateString("pt-BR");
 
     document.querySelectorAll("[data-release-version]").forEach((el) => { el.textContent = version; });
+    document.querySelectorAll("[data-release-size]").forEach((el) => { el.textContent = `${sizeMb} MB`; });
+    document.querySelectorAll("[data-release-date]").forEach((el) => { el.textContent = date; });
     document.querySelectorAll("[data-download-link]").forEach((el) => { el.href = asset.browser_download_url; });
     document.querySelectorAll("[data-asset-name]").forEach((el) => { el.textContent = asset.name; });
-    const meta = document.querySelector("[data-release-meta]");
-    if (meta) meta.textContent = `Versão atual: ${version} · ${sizeMb} MB.`;
     if (copyBtn) copyBtn.dataset.copy = `chmod +x ${asset.name} && ./${asset.name}`;
   } catch {
-    /* offline or rate-limited: the static v1.0.1 links in the HTML remain valid */
+    /* mantém o fallback estático */
   }
 }
 refreshRelease();
 
-/* ---------- Footer year ---------- */
+/* Ano do rodapé */
 const yearEl = document.querySelector("[data-year]");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
