@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trophypulseapp.github.io/sitemap.xml
