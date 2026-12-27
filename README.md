@@ -6,25 +6,19 @@ Site oficial do [TrophyPulse](https://github.com/TrophyPulseApp/TrophyPulse): no
 
 ## Stack
 
-HTML, CSS e JavaScript puros — sem framework e sem etapa de build. Isso significa:
-
-- Hospedagem gratuita e direta no **GitHub Pages**;
-- Carregamento rápido e zero dependências para manter;
-- Qualquer pessoa consegue editar: é só abrir os arquivos.
-
-A única chamada externa é para a API pública do GitHub, que busca a release mais recente do aplicativo e atualiza automaticamente a versão e o link de download da página. Se a API estiver indisponível, os links estáticos do HTML continuam valendo.
+HTML, CSS e JavaScript puros, sem framework e sem etapa de build. As fontes (Inter e JetBrains Mono, licença OFL) são servidas pelo próprio site. A única chamada externa é à API pública do GitHub, para mostrar a release mais recente e as estrelas.
 
 ## Estrutura
 
 ```
-index.html                  Página principal (hero, funcionalidades, download, roadmap, FAQ)
-404.html                    Página de erro
-assets/css/styles.css       Estilos (identidade charcoal / electric blue / cyan / silver)
-assets/js/main.js           Menu mobile, demo de raridades, release mais recente via API
-assets/img/logo.svg         Logo horizontal oficial
-assets/img/icon.svg         Ícone oficial (também é o favicon)
-robots.txt / sitemap.xml    SEO
-.nojekyll                   Impede o Jekyll de processar os arquivos no GitHub Pages
+index.html               Página principal
+404.html                 Página de erro
+termos/ privacidade/     Páginas legais
+assets/css/styles.css    Estilos de todas as páginas
+assets/js/main.js        Menu, demo do overlay, abas, copiar, dados do GitHub
+assets/img/screens/      Capturas do aplicativo (identificadores pessoais mascarados)
+assets/img/og.png        Imagem de compartilhamento
+assets/fonts/            Fontes e suas licenças
 ```
 
 ## Publicar no GitHub Pages (configuração única)
@@ -49,9 +43,12 @@ python3 -m http.server 8000
 
 ## Atualizar o conteúdo
 
-- **Nova versão do app:** nada a fazer — a página busca a release mais recente sozinha. (Opcional: atualizar os links estáticos de fallback em `index.html`.)
-- **Screenshots:** substitua os placeholders da seção "Por dentro do app" em `index.html` por `<img>` apontando para arquivos em `assets/img/`.
-- **Textos e seções:** tudo está em `index.html`, comentado por seção.
+- **Nova versão do app:** o número e o link são buscados sozinhos. Atualize o changelog, o roadmap e os textos em `index.html`.
+- **Capturas:** substitua os arquivos em `assets/img/screens/`. Antes de publicar, oculte IDs de conta e caminhos com seu nome de usuário.
+
+## Contribuir
+
+Encontrou um erro no site? Abra uma issue ou um Pull Request neste repositório.
 
 ## Licença
 
